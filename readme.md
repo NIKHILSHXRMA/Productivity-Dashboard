@@ -1,124 +1,86 @@
-# 🔍 GitHub Profile Finder
+# 🎬 Movie Finder App
 
-A clean and modern web application that allows users to search for any GitHub profile and view detailed information instantly.
+A modern and responsive Movie Finder web application built using **HTML, Tailwind CSS, and JavaScript**. This app allows users to search for any movie and view detailed information instantly using a clean and professional UI.
 
 ---
 
 ## 🚀 Features
 
-* 🔎 Search any GitHub username
-* 👤 Display user profile details:
-
-  * Avatar
-  * Name & Username
-  * Bio
-
-  * Public Repositories
-  * Followers
-  * Following
-* 🔗 Direct link to GitHub profile
-* ⚡ Fast and responsive UI
-* ❌ Error handling for invalid users
-* ⌨️ Enter key support for quick search
+* 🔍 Search movies by title
+* 🎞️ Display movie poster, title, year, genre, and plot
+* ⭐ Show ratings (IMDb)
+* ⚡ Fast and dynamic data fetching using API
+* 🎨 Clean and modern UI with Tailwind CSS
+* 📱 Fully responsive design
 
 ---
 
 ## 🛠️ Tech Stack
 
-* **HTML5**
-* **Tailwind CSS**
-* **JavaScript (Vanilla JS)**
-* **GitHub REST API**
+* **HTML5** – Structure
+* **Tailwind CSS** – Styling
+* **JavaScript (ES6)** – Functionality & API handling
+* **OMDb API** – Movie data source
+
+---
+
+## 📦 Installation & Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/your-username/movie-finder.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd movie-finder
+```
+
+3. Open `index.html` in your browser
+
+---
+
+## 🔑 API Setup
+
+1. Go to **OMDb API website**
+2. Get your free API key
+3. Replace it in your JavaScript file:
+
+```js
+const API_KEY = "your_api_key_here";
+```
 
 ---
 
 ## 📸 Preview
 
-> Search a username and instantly get their GitHub profile details in a clean card layout.
+* Search any movie name
+* Click search
+* Get complete movie details instantly
 
 ---
 
-## ⚙️ How It Works
+## 💡 Future Improvements
 
-1. User enters a GitHub username
-2. App sends a request to GitHub API:
-
-   ```
-   https://api.github.com/users/{username}
-   ```
-3. Receives JSON data
-4. Dynamically updates UI with user details
+* Add loading spinner
+* Add error handling UI
+* Show multiple search results
+* Add favorites/watchlist feature
+* Dark/Light mode toggle
 
 ---
 
-## 🧪 Example API Usage
-
-```js
-fetch(`https://api.github.com/users/USERNAME`)
-  .then(res => res.json())
-  .then(data => console.log(data))
-```
-
----
-
-## ❗ Error Handling
-
-* Shows error message if:
-
-  * Username is empty
-  * User not found
-  * API request fails
-
----
-
-## 📂 Project Structure
-
-```
-📁 GitHub-Finder
- ├── index.html
- ├── style (Tailwind CDN)
- └── script.js
-```
-
----
-
-## ⚠️ Limitations
-
-* GitHub API rate limit:
-
-  * 60 requests/hour (unauthenticated)
-* No backend (API key not used)
-
----
-
-## 🔮 Future Improvements
-
-* 📁 Show user repositories
-* 🌙 Dark/Light mode toggle
-* 🕓 Search history
-* ⭐ Favorite profiles
-* 📱 Fully responsive improvements
-
----
-
-## 🧑‍💻 Author
+## 🙌 Author
 
 **Nikhil Sharma**
-
-* BCA Student
-* Aspiring Full Stack Developer
+BCA Student | Aspiring Software Developer
 
 ---
 
-## ⭐ Conclusion
+## ⭐ Support
 
-This project demonstrates:
-
-* API integration
-* DOM manipulation
-* Async JavaScript (Promises)
-* Clean UI design with Tailwind CSS
+If you like this project, give it a ⭐ on GitHub and share it with others!
 
 ---
-
-> 💡 A great beginner-friendly project to understand real-world API usage and frontend development.

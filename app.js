@@ -1,85 +1,84 @@
-let btn = document.querySelector('.btn')
 let input = document.querySelector('.inp')
+let button = document.querySelector('.btn')
 let card = document.querySelector('.card')
 
-btn.addEventListener('click',()=>{
-    let username = input.value.trim()
-    if(username.length>0){
-    userData(username).then((data)=>{
-        dataDisplay(data)
-    })
+button.addEventListener('click',()=>{
+    let moviename = input.value.trim()
+    if(moviename.length>0){
+        getData(moviename).then((details)=>{
+            renderData(details)
+        })
     }else{
-        alert("Wrong UserName")
+        alert("Wrong Movie Name !")
     }
 })
 
-function dataDisplay(details){
+function getData(data){
+    return fetch(`https://www.omdbapi.com?apikey=7fa44b3f&s=${data}`)
+    .then((raw)=>raw.json())
+}
+
+function renderData(details){
     console.log(details)
-    let data = `<!-- Avatar -->
-      <div class="flex-shrink-0">
-        <img 
-          src="${details.avatar_url}" 
-          alt="avatar" 
-          class="w-32 h-32 rounded-full border-4 border-blue-500"
-        >
-      </div>
+    let cardRender = ""
 
-      <!-- Info -->
-      <div class="flex-1 text-center md:text-left">
-      <h2 class="text-2xl font-bold">${details.name || "No Name"}</h2>
-        <h2 class="text-2xl font-bold"></h2>
-        <p class="text-gray-400">@${details.login}</p>
+    details.Search.forEach((movie) => {
+        cardRender += `
+        <!-- 🎬 Movie Detail Card -->
+        <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden max-w-5xl w-full mx-auto flex flex-col md:flex-row mt-6">
 
-        <p class="mt-4 text-gray-300">
-          ${details.bio ? details.bio : "N/A"}.
-        </p>
+  <!-- Poster -->
+  <div class="md:w-1/3">
+    <img 
+      src="${movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/300x450"}" 
+      class="w-full h-full object-cover"
+    >
+  </div>
 
-        <!-- Stats -->
-        <div class="flex justify-center md:justify-start gap-6 mt-6">
-          <div class="text-center">
-            <p class="text-xl font-bold">${details.public_repos}</p>
-            <p class="text-gray-400 text-sm">Repos</p>
-          </div>
-          <div class="text-center">
-            <p class="text-xl font-bold">${details.followers}</p>
-            <p class="text-gray-400 text-sm">Followers</p>
-          </div>
-          <div class="text-center">
-            <p class="text-xl font-bold">${details.following}</p>
-            <p class="text-gray-400 text-sm">Following</p>
-          </div>
-        </div>
+  <!-- Details -->
+  <div class="p-6 md:w-2/3 space-y-3">
 
-        <!-- Button -->
-        <a href="#" target="_blank">
-          <button class="mt-6 bg-white text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-gray-200 transition">
-            View Profile
-          </button>
-        </a>
-      </div>
-    </div>`
+    <h2 class="text-3xl font-bold">
+      ${movie.Title}
+    </h2>
 
-    card.innerHTML = data
-}
+    <p class="text-gray-400">
+      ${movie.Year} • ${movie.Rated} • ${movie.Runtime}
+    </p>
 
-function userData(username){
-    return fetch(`https://api.github.com/users/${username}`).then((raw)=>{
-        if(!raw.ok) throw new Error("User Not Found...")
-            return raw.json()
+    <p class="text-yellow-400 font-semibold text-lg">
+      ⭐ IMDB: ${movie.imdbRating}
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm mt-4">
+
+      <p><span class="font-semibold">Released:</span> ${movie.Released}</p>
+      <p><span class="font-semibold">Genre:</span> ${movie.Genre}</p>
+      <p><span class="font-semibold">Director:</span> ${movie.Director}</p>
+      <p><span class="font-semibold">Actors:</span> ${movie.Actors}</p>
+      <p><span class="font-semibold">Language:</span> ${movie.Language}</p>
+      <p><span class="font-semibold">Country:</span> ${movie.Country}</p>
+      <p><span class="font-semibold">Awards:</span> ${movie.Awards}</p>
+      <p><span class="font-semibold">Box Office:</span> ${movie.BoxOffice}</p>
+
+    </div>
+
+    <div class="mt-4">
+      <h3 class="font-semibold mb-1">Plot</h3>
+      <p class="text-gray-300 text-sm">
+        ${movie.Plot}
+      </p>
+    </div>
+
+    <a href="https://www.imdb.com/title/${movie.imdbID}" target="_blank">
+      <button class="mt-5 bg-red-600 px-6 py-2 rounded-lg hover:bg-red-700 transition">
+        View on IMDB
+      </button>
+    </a>
+
+  </div>
+</div>`
     })
+
+    card.innerHTML = cardRender
 }
-
-function userRepos(username){
-    return fetch(`https://api.github.com/users/${username}/repos?sort=update`).then((raw)=>{
-        if(!raw.ok) throw new Error("Failed to Fetch...")
-            return raw.json()
-    })
-}
-userData("NIKHILSHXRMA").then((data)=>{
-    console.log(data)
-})
-
-userRepos("NIKHILSHXRMA").then((data)=>{
-    console.log(data)
-})
-

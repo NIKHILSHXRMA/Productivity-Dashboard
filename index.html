@@ -2,38 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Profile Finder</title>
+  <title>Movie Finder</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen flex items-center justify-center text-white">
+<body class="bg-gray-950 text-white min-h-screen">
 
-  <!-- Container -->
-  <div class="w-full max-w-4xl p-6">
+  <!-- 🔥 Navbar -->
+  <nav class="flex items-center justify-between px-8 py-4 bg-gray-900 shadow-lg">
+    <h1 class="text-2xl font-bold text-red-500">MovieFinder</h1>
+    <p class="text-gray-400 text-sm">Search your favourite movies 🎬</p>
+  </nav>
 
-    <!-- Heading -->
-    <div class="text-center mb-8">
-      <h1 class="text-4xl font-bold tracking-tight">GitHub Profile Finder</h1>
-      <p class="text-gray-400 mt-2">Search any GitHub user and view their profile</p>
-    </div>
-
-    <!-- Search Box -->
-    <div class="bg-gray-800 p-4 rounded-2xl shadow-lg flex items-center gap-3">
+  <!-- 🔍 Search Section -->
+  <div class="flex justify-center mt-8 px-4">
+    <div class="flex w-full max-w-2xl gap-3">
       <input 
         type="text" 
-        placeholder="Enter GitHub username..." 
-        class="inp flex-1 bg-gray-900 text-white px-4 py-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+        class="inp flex-1 px-5 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+        placeholder="Search movies..."
       >
-      <button class=" btn bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-xl font-semibold transition duration-200">
+      <button 
+        class="btn bg-red-600 px-6 py-3 rounded-xl font-semibold hover:bg-red-700 transition"
+      >
         Search
       </button>
     </div>
+  </div>
 
-    <!-- Profile Card -->
-    <div class=" card mt-8 bg-gray-800 rounded-2xl shadow-xl p-6 flex flex-col md:flex-row items-center md:items-start gap-6">
+  <!-- 🎥 Card Container -->
+  <div class="card mt-10 px-4">
 
-      
+    <!-- 👉 Default Message -->
+    <p class="text-center text-gray-500">Search a movie to see details...</p>
 
   </div>
 <script src="app.js"></script>
