@@ -1,4 +1,4 @@
-let input = document.querySelector('.inp')
+`let input = document.querySelector('.inp')
 let button = document.querySelector('.btn')
 let card = document.querySelector('.card')
 
@@ -81,4 +81,4 @@ function renderData(details){
     })
 
     card.innerHTML = cardRender
-}
+}wchfwifhw
