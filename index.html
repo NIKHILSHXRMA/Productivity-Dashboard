@@ -1,12 +1,234 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Productivity Dashboard</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%234F46E5'/%3E%3Crect x='6' y='7' width='8' height='18' rx='2' fill='%23FFFFFF' opacity='0.4'/%3E%3Crect x='18' y='7' width='8' height='10' rx='2' fill='%23FFFFFF' opacity='0.4'/%3E%3Cpath d='M16 21l3 3 7-7' stroke='%2334D399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="main">
+      <section class="allelems">
+        <nav class="navbar">
+          <h1>Productivity Dashboard</h1>
+
+          <button class="theme-btn">Change Theme</button>
+        </nav>
+       
+        <header class="header">
+
+  <div class="header1">
+    <h2>23 October 2023</h2>
+    <h1>Monday, 4:00 pm</h1>
+    <h4>Delhi</h4>
+  </div>
+
+  <div class="header2">
+    <h2>20 °C</h2>
+    <h4>Mostly sunny</h4>
+    <h3>Precipitation: 17%</h3>
+    <h3>Humidity: 17%</h3>
+    <h3>Wind: 16 km/h</h3>
+  </div>
+
+</header>
+
+        <div class="allfeatures">
+          <div class="todo elem" id="0">
+            <img
+              src="./Images/todo.jpg"
+              alt=""
+            />
+            <h2>To do List</h2>
+          </div>
+
+          <div class="daily elem" id="1">
+            <img
+              src="./Images/2.jpg"
+              alt=""
+            />
+            <h2>Daily Planner</h2>
+          </div>
+
+          <div class="moti elem" id="2">
+            <img
+              src="./Images/motivation.jpg"
+              alt=""
+            />
+            <h2>Motivation</h2>
+          </div>
+
+          <div class="pomo elem" id="3">
+            <img
+              src="./Images/pomodoro.jpg"
+              alt=""
+            />
+            <h2>Pomodoro Timer</h2>
+          </div>
+
+          <div class="goals elem" id="4">
+            <img
+              src="./Images/goals.jpg"
+              alt=""
+            />
+            <h2>Daily Goals</h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="fullElem todo-list-fullpage">
+        <button class="back" id="0">Close</button>
+
+        <h2>Your Personalised Task List</h2>
+
+        <div class="todo-container">
+          <div class="addTask">
+            <form>
+              <input id="task-input" type="text" placeholder="Enter Text" />
+
+              <textarea placeholder="Enter Details"></textarea>
+
+              <div class="mark-imp">
+                <input type="checkbox" id="check" />
+
+                <label for="check"> Mark as Important! </label>
+              </div>
+
+              <button>Add Task</button>
+            </form>
+          </div>
+
+          <div class="allTask"></div>
+        </div>
+      </section>
+
+      <section class="fullElem daily-planner-fullpage">
+        <div class="header-container">
+          <h2>Plan your Day to be more Productive</h2>
+
+          <button class="back" id="1">Close</button>
+        </div>
+
+        <div class="day-planner">
+          <div class="day-planner-card">
+            <p class="time-text">6:00 - 7:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">7:00 - 8:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">8:00 - 9:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">9:00 - 10:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">10:00 - 11:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">11:00 - 12:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">12:00 - 1:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">1:00 - 2:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+
+          <div class="day-planner-card">
+            <p class="time-text">2:00 - 3:00</p>
+            <input type="text" placeholder="..." />
+          </div>
+        </div>
+      </section>
+
+      <section class="fullElem motivational-fullpage">
+        <button class="back" id="2">Close</button>
+
+        <div class="motivation-fullPage-container">
+          <div class="motivation-container">
+            <div class="motivation-wrapper">
+              <div class="motivation-1">
+                <h2>Quote of the Day</h2>
+              </div>
+
+              <div class="motivation-2">
+                <h1>
+                  “Your future is created by what you do today, not tomorrow.
+                  Small consistent steps build extraordinary results.”
+                </h1>
+              </div>
+
+              <div class="motivation-3">
+                <h2>Nikhil Sharma</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fullElem pomodoro-fullpage">
+        <button class="back" id="3">Close</button>
+
+        <h2>Study With Me!</h2>
+
+        <h4 class="session">Work Session</h4>
+
+        <div class="pomo-timer">
+          <h1>25:00</h1>
+
+          <button class="start-timer">Start</button>
+
+          <button class="pause-timer">Pause</button>
+
+          <button class="Reset-timer">Reset</button>
+        </div>
+      </section>
+
+      <section class="fullElem daily-goals-fullpage">
+        <button class="back" id="4">Close</button>
+
+        <h2>Daily Goals</h2>
+
+        <div class="goals-wrapper">
+          <form class="goal-form">
+            <input
+              type="text"
+              placeholder="Enter your daily goal"
+              class="goal-input"
+            />
+
+            <button>Add Goal</button>
+          </form>
+
+          <div class="all-goals"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
 </html>
